@@ -10,7 +10,7 @@
   <script>if (matchMedia("(max-width: 859px), (pointer: coarse) and (max-height: 520px)").matches) document.documentElement.classList.add("leicht")
   // ?einbettung: nur der Film, für den Rahmen in der ENZA-Seite (main.ts). Mit #ziel kommt man an und sieht weder Ladebildschirm noch Film
   if (new URLSearchParams(location.search).has("einbettung")) document.documentElement.classList.add("einbettung"); else if (location.hash.length > 1) document.documentElement.classList.add("geladen")</script>
-  <style>.lade{z-index:90;background:#01b9bc;place-content:center;justify-items:center;gap:30px;transition:opacity .7s;animation:.6s 20s forwards lade-weg;display:grid;position:fixed;inset:0}.lade__marke{aspect-ratio:545/230;background:#fff;width:min(52vw,250px);-webkit-mask:url(logo.svg) 50%/contain no-repeat;mask:url(logo.svg) 50%/contain no-repeat}.lade__bahn{background:#ffffff4d;width:min(40vw,190px);height:2px;overflow:hidden}.lade__strich{transform-origin:0;background:#fff;height:100%;transition:transform .5s;display:block;transform:scaleX(.04)}.geladen .lade{opacity:0;pointer-events:none}html.einbettung,.einbettung body{height:100%;overflow:hidden}.einbettung :is(.kopf,.sprung,.skip,.erste,.saum,main>:not(.buehne),main~*){display:none!important}html.einbettung .buehne.buehne.buehne{height:100vh;position:relative;-webkit-mask-image:none;mask-image:none}html.leicht.einbettung .buehne.buehne.buehne{height:calc(100vh + var(--ueber))}@keyframes lade-weg{to{opacity:0;visibility:hidden}}</style>
+  <style>.lade{z-index:90;background:#01b9bc;place-content:center;justify-items:center;gap:30px;transition:opacity .7s;animation:.6s 20s forwards lade-weg;display:grid;position:fixed;inset:0}.lade__marke{aspect-ratio:545/230;background:#fff;width:min(52vw,250px);-webkit-mask:url(logo.svg) 50%/contain no-repeat;mask:url(logo.svg) 50%/contain no-repeat}.lade__bahn{background:#ffffff4d;width:min(40vw,190px);height:2px;overflow:hidden}.lade__strich{transform-origin:0;background:#fff;height:100%;transition:transform .5s;display:block;transform:scaleX(.04)}.geladen .lade{opacity:0;pointer-events:none}html.einbettung,.einbettung body{height:100%;overflow:hidden}.einbettung :is(.kopf,.sprung,.skip,.erste,.erste__quelle,.saum,main>:not(.buehne),main~*){display:none!important}html.einbettung .buehne.buehne.buehne{height:100vh;position:relative;-webkit-mask-image:none;mask-image:none}html.leicht.einbettung .buehne.buehne.buehne{height:calc(100vh + var(--ueber))}@keyframes lade-weg{to{opacity:0;visibility:hidden}}</style>
   <link rel="preload" href="./schrift/viaoda-libre.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./schrift/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./bild/flug.webp" as="fetch" type="image/webp" crossorigin media="(min-width: 700px) and (min-height: 700px)">
@@ -18,8 +18,8 @@
   <link rel="preload" href="./bild/flug-klein.webp" as="fetch" type="image/webp" crossorigin media="(max-width: 699px), (max-height: 699px)">
   <link rel="preload" href="./bild/gischt-klein.webp" as="fetch" type="image/webp" crossorigin media="(max-width: 699px), (max-height: 699px)">
   <noscript><style>.buehne{background:url(bild/wand-echt.webp) 45% 60%/cover}.abend .titel{color:#fff;font-size:9vw;inset:16% auto auto 6%}.abend{height:100vh}.abend__buehne{background:url(bild/nacht-klein.webp) 40% 0/cover}.erste,.kopf__rechts{opacity:1;visibility:visible}.ruf-auf,.menueknopf,.skip,.karte,.zahlung__weg,.wohnungen,.brief{display:none}.kopf{position:absolute}</style></noscript>
-  <script type="module" crossorigin src="./assets/index-DZoQK1Pa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BOvuv9r1.css">
+  <script type="module" crossorigin src="./assets/index-CddJCshc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AkwQbFg2.css">
 </head>
 <body class="start">
   <div class="lade" aria-hidden="true"><i class="lade__marke"></i><span class="lade__bahn"><i class="lade__strich"></i></span></div>
@@ -28,7 +28,7 @@
   <a class="sprung" href="#about">Skip to content</a>
   <header class="kopf">
     <a class="marke" href="./" aria-label="Red Hills"></a>
-    <div class="kopf__rechts"><a class="kopf__anfrage" href="#contact">Get a quote</a><button type="button" class="menueknopf" aria-expanded="false" aria-controls="menue"><span>Menu</span><svg viewBox="0 0 30 26" aria-hidden="true"><path class="tor" d="M6 24V11.500a9 9 0 0 1 18 0V24M3 24h24"/><path class="kreuz" d="M6 5l18 17M24 5L6 22"/></svg></button></div>
+    <div class="kopf__rechts"><a class="kopf__anfrage kopf__enza" data-enza hidden>Back to ENZA</a><a class="kopf__anfrage" href="#contact">Get a quote</a><button type="button" class="menueknopf" aria-expanded="false" aria-controls="menue"><span>Menu</span><svg viewBox="0 0 30 26" aria-hidden="true"><path class="tor" d="M6 24V11.500a9 9 0 0 1 18 0V24M3 24h24"/><path class="kreuz" d="M6 5l18 17M24 5L6 22"/></svg></button></div>
   </header>
   <main>
   <section class="buehne" aria-label="Red Hills">
@@ -176,6 +176,6 @@
     <div class="plan__bild" tabindex="-1"></div><div class="plan__text" aria-live="polite"></div>
   </dialog>
   <footer class="fuss"><div class="fuss__bild" aria-hidden="true"></div>
-    <div class="fuss__zeile"><span class="marke" role="img" aria-label="Red Hills Resort &amp; Hotel, Sahl Hasheesh"></span><nav class="fuss__nav" aria-label="Footer"><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#gallery">Gallery</a><a href="#homes">Homes</a><a href="#questions">Questions</a><a href="#contact">Request a call</a></nav><span>A development by ENZA Developments<small>Downtown Sahl Hasheesh, Red Sea, Egypt</small><small>Beach photos: Francesco Ungaro, Asad Photo Maldives, Valter Zhara. Pool film: Hamisu Abubakar</small></span></div></footer>
+    <div class="fuss__zeile"><span class="marke" role="img" aria-label="Red Hills Resort &amp; Hotel, Sahl Hasheesh"></span><nav class="fuss__nav" aria-label="Footer"><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#gallery">Gallery</a><a href="#homes">Homes</a><a href="#questions">Questions</a><a href="#contact">Request a call</a></nav><span>A development by ENZA Developments<a class="fuss__enza" data-enza hidden>Back to ENZA Developments</a><small>Downtown Sahl Hasheesh, Red Sea, Egypt</small><small>Beach photos: Francesco Ungaro, Asad Photo Maldives, Valter Zhara. Pool film: Hamisu Abubakar</small></span></div></footer>
 </body>
 </html>
